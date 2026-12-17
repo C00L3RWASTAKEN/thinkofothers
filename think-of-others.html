@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>فكّر بغيرك — Think of others</title>
+<meta name="claude:search" content="A quiet single-page tribute: an Arabic poem by Mahmoud Darwish about thinking of others, set in large calligraphic type with a small Palestinian flag and a candle that lights at the end. Below it are sourced, current ways to help people in Gaza, from donating to organisations to things anyone can do for free. Also known as a poem page or Palestine aid resource.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#e7e5dc; --ink:#1b2317; --muted:#56604d; --line:#4a6a36; --accent:#a3302a;
+  --panel:#f1f0e9; --flame:#d9822b; --glow:rgba(217,130,43,.28);
+  --serif:"Amiri","Noto Naskh Arabic","Traditional Arabic",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#10130e; --ink:#ece8dc; --muted:#9aa18f; --line:#66874a; --accent:#e46a5c;
+    --panel:#171b13; --flame:#f4b04c; --glow:rgba(244,176,76,.30);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10130e; --ink:#ece8dc; --muted:#9aa18f; --line:#66874a; --accent:#e46a5c;
+  --panel:#171b13; --flame:#f4b04c; --glow:rgba(244,176,76,.30);
+}
+html{background:var(--bg);scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-text-size-adjust:100%}
+a{color:inherit;text-decoration-color:var(--line);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
+main{max-width:36rem;margin:0 auto;padding:0 1.25rem}
+
+/* hero */
+.hero{text-align:center;padding:4.5rem 0 2.5rem}
+.flag{width:44px;height:auto;display:block;margin:0 auto 1.4rem;border-radius:2px;box-shadow:0 0 0 1px rgba(128,128,128,.35)}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(3rem,13vw,5rem);line-height:1.15;margin:0}
+.poet{font-family:var(--serif);font-size:1.5rem;margin:.4rem 0 0;color:var(--muted)}
+.en{font-size:.95rem;color:var(--muted);margin:.8rem 0 0}
+
+
+.jump{font-size:.9rem;margin:1.1rem 0 0}
+.jump a{color:var(--muted)}
+.tr{font-family:var(--sans);font-size:.88rem;line-height:1.45;color:var(--muted);margin:.15rem 0 .55rem}
+.contact{text-align:center;padding:.5rem 0 0}
+.dc{display:inline-flex;align-items:center;gap:.45rem;background:transparent;color:var(--muted);border:1px solid var(--line);padding:.35rem .8rem;font-size:.9rem;font-weight:500}
+.dc:hover{color:var(--ink);border-color:var(--accent)}
+#dcMsg{margin-inline-start:.7rem;color:var(--muted);font-size:.85rem}
+
+/* poem */
+.poem{padding:3rem 0 0;border-top:1px solid var(--line);margin-top:2.5rem}
+.couplet{position:relative;text-align:center;font-family:var(--serif);padding:0 0 3.4rem}
+.couplet::after{content:"";position:absolute;bottom:.9rem;left:50%;width:2px;height:1.7rem;margin-left:-1px;background:var(--line);opacity:.7}
+.couplet:last-of-type{padding-bottom:1rem}
+.couplet:last-of-type::after{display:none}
+.couplet p{margin:0}
+.a{font-size:clamp(1.45rem,5.6vw,2rem);line-height:2;font-weight:400}
+.b{font-size:clamp(1.45rem,5.6vw,2rem);line-height:2;font-weight:700;color:var(--accent)}
+
+/* candle */
+.candle{position:relative;width:120px;height:150px;margin:2rem auto 1rem;opacity:.22;transition:opacity 2.6s ease}
+.candle .halo{position:absolute;inset:-60px;background:radial-gradient(circle at 50% 38%,var(--glow),transparent 62%);opacity:0;transition:opacity 3s ease}
+.candle svg{position:relative;width:100%;height:100%;overflow:visible}
+.candle .body{fill:var(--muted);opacity:.55}
+.candle .wick{stroke:var(--muted);stroke-width:2}
+.candle .fl{fill:var(--flame);transform-origin:50% 100%;transform-box:fill-box}
+.candle.lit{opacity:1}
+.candle.lit .halo{opacity:1}
+.candle.lit .fl{animation:flick 2.4s ease-in-out infinite}
+@keyframes flick{0%,100%{transform:scale(1,1) rotate(0)}30%{transform:scale(.94,1.06) rotate(-2deg)}60%{transform:scale(1.04,.96) rotate(1.5deg)}}
+@media (prefers-reduced-motion:reduce){.candle,.candle .halo{transition:none}.candle.lit .fl{animation:none}}
+
+/* help */
+.help{padding:2rem 0 1rem;border-top:1px solid var(--line)}
+h2{font-family:var(--serif);font-size:2rem;line-height:1.2;margin:0 0 .8rem}
+h3{font-size:1.05rem;margin:2.2rem 0 .6rem}
+.help p{margin:.5rem 0}
+.fig{margin:1.2rem 0;padding:1rem 1.1rem;background:var(--panel);border-inline-start:3px solid var(--line);font-size:.97rem}
+.fig p{margin:.35rem 0}
+.orgs{list-style:none;padding:0;margin:.5rem 0}
+.orgs li{padding:.75rem 0;border-bottom:1px solid rgba(128,128,128,.25)}
+.orgs a{font-weight:600}
+.orgs span{display:block;color:var(--muted);font-size:.93rem}
+.steps{padding-inline-start:1.2rem;margin:.5rem 0}
+.steps li{margin:.55rem 0}
+.share{margin-top:1.6rem}
+button{font:inherit;font-weight:600;cursor:pointer;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:.7rem 1.4rem}
+#msg{margin-inline-start:.8rem;color:var(--muted);font-size:.9rem}
+.src{font-size:.88rem;color:var(--muted)}
+.src ul{padding-inline-start:1.1rem}
+.src li{margin:.35rem 0}
+footer{padding:2rem 0 3rem;font-size:.82rem;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+<main>
+
+<header class="hero" lang="ar" dir="rtl">
+  <svg class="flag" viewBox="0 0 60 30" role="img" aria-label="Flag of Palestine">
+    <rect width="60" height="10" fill="#000"/>
+    <rect y="10" width="60" height="10" fill="#fff"/>
+    <rect y="20" width="60" height="10" fill="#007a3d"/>
+    <path d="M0 0L30 15L0 30Z" fill="#ce1126"/>
+  </svg>
+  <h1>فكّرْ بغيرِكَ</h1>
+  <p class="poet">محمود درويش</p>
+  <p class="en" lang="en" dir="ltr">Think of others, by Mahmoud Darwish</p>
+  <p class="jump" lang="en" dir="ltr"><a href="#poem">Read the poem below</a></p>
+</header>
+
+<section class="help" lang="en" dir="ltr">
+  <h2>Be the light you can be</h2>
+  <p>You don’t need to be rich to help. Giving is one way. Sharing, asking and staying informed are others, and they add up.</p>
+
+  <div class="fig">
+    <p><strong>Where things stand (December 2026).</strong> It is winter and many families in Gaza are living in tents. The UN reported that nearly 295,000 households need winter shelter help, with only about 10% of that need met as of early December.</p>
+    <p>The UN-backed food security analysis (IPC, July 2026) found about 1.9 million people, 90% of the population, would face high levels of acute food insecurity through December without humanitarian food aid.</p>
+  </div>
+
+  <h3>If you can give, even a little</h3>
+  <p>Always go to the organisation’s own website to donate, and don’t trust links from unknown accounts.</p>
+  <ul class="orgs">
+    <li><a href="https://www.unrwa.org" rel="noopener">UNRWA</a><span>The UN agency for Palestine refugees: food, health care, schools and shelter.</span></li>
+    <li><a href="https://www.msf.org" rel="noopener">Médecins Sans Frontières (MSF)</a><span>Emergency medical care and surgery for people in Gaza.</span></li>
+    <li><a href="https://www.unicef.org/sop" rel="noopener">UNICEF State of Palestine</a><span>Child protection, clean water, nutrition and winter supplies.</span></li>
+    <li><a href="https://www.pcrf.net" rel="noopener">Palestine Children’s Relief Fund</a><span>Medical treatment and care for injured and sick children.</span></li>
+    <li><a href="https://www.palestinercs.org" rel="noopener">Palestine Red Crescent Society</a><span>Ambulance and emergency medical services.</span></li>
+    <li><a href="https://www.map.org.uk" rel="noopener">Medical Aid for Palestinians</a><span>Health care and medical supplies, based in the UK.</span></li>
+    <li><a href="https://www.anera.org" rel="noopener">Anera</a><span>Food, water, shelter and education support.</span></li>
+  </ul>
+  <p>Not sure about a charity? Search its name with the words “complaint” or “scam” first, as the US Federal Trade Commission advises. <a href="https://www.charitynavigator.org/discover-charities/where-to-give/israel-hamas-conflict/" rel="noopener">Charity Navigator’s Gaza list</a> shows highly rated, US-registered charities.</p>
+
+  <h3>If you can’t give money</h3>
+  <ol class="steps">
+    <li><strong>Share this page</strong> with three people. Poems travel further than appeals.</li>
+    <li><strong>Start a tiny fundraiser.</strong> Ask friends for the price of a coffee and send them straight to an organisation’s own donation page.</li>
+    <li><strong>Write to your elected representatives</strong> asking them to support humanitarian funding and unobstructed aid access.</li>
+    <li><strong>Check your school or workplace</strong> for donation matching or collection drives, and suggest one if there isn’t any.</li>
+    <li><strong>Stay accurate.</strong> Follow the UN’s weekly OCHA updates so the numbers you share are reliable.</li>
+    <li><strong>Read and share Palestinian writers and artists</strong> so people are seen as more than headlines.</li>
+  </ol>
+
+  <div class="share">
+    <button type="button" id="shareBtn">Share this page</button><span id="msg" role="status"></span>
+  </div>
+
+  <h3>Sources</h3>
+  <div class="src">
+    <ul>
+      <li><a href="https://www.ochaopt.org/content/humanitarian-situation-report-10-december-2026" rel="noopener">OCHA, Humanitarian Situation Report, 10 December 2026</a></li>
+      <li><a href="https://www.ochaopt.org/content/humanitarian-situation-report-3-december-2026" rel="noopener">OCHA, Humanitarian Situation Report, 3 December 2026</a> (winter shelter figures)</li>
+      <li><a href="https://www.unicef.org/sop/reports/gaza-strip-and-west-bank-winter-situation-update-and-humanitarian-response" rel="noopener">UNICEF State of Palestine, Winter Situation Update</a></li>
+      <li><a href="https://www.ochaopt.org/sites/default/files/Gaza_Reported_Impact_Snapshot_2_December_2026.pdf" rel="noopener">OCHA, Gaza Reported Impact Snapshot, 2 December 2026</a> (IPC food security figures)</li>
+      <li><a href="https://www.charitynavigator.org/discover-charities/where-to-give/israel-hamas-conflict/" rel="noopener">Charity Navigator, Humanitarian Crisis in Gaza</a></li>
+    </ul>
+    <p>Organisation details can change. Check each website for current programmes and donation options.</p>
+  </div>
+</section>
+
+<section class="poem" id="poem" lang="ar" dir="rtl" aria-label="Poem excerpt">
+  <article class="couplet"><p class="a">وأنتَ تُعِدُّ فطورَكَ، فكِّرْ بغيرِكَ</p><p class="tr" lang="en" dir="ltr">While you make your breakfast, think of others</p><p class="b">[ لا تنْسَ قُوتَ الحمامْ ]</p><p class="tr" lang="en" dir="ltr">don’t forget the pigeons’ feed</p></article>
+  <article class="couplet"><p class="a">وأنتَ تخوضُ حروبَكَ، فكِّرْ بغيرِكَ</p><p class="tr" lang="en" dir="ltr">While you wage your wars, think of others</p><p class="b">[ لا تنْسَ مَنْ يطلبون السلامْ ]</p><p class="tr" lang="en" dir="ltr">don’t forget those who ask for peace</p></article>
+  <article class="couplet"><p class="a">وأنتَ تُسدِّدُ فاتورةَ الماء، فكِّرْ بغيرِكَ</p><p class="tr" lang="en" dir="ltr">While you pay your water bill, think of others</p><p class="b">[ مَنْ يرضَعُون الغمامْ ]</p><p class="tr" lang="en" dir="ltr">those who nurse on the clouds</p></article>
+  <article class="couplet"><p class="a">وأنتَ تعودُ إلى البيت، بيتِكَ، فكِّرْ بغيرِكَ</p><p class="tr" lang="en" dir="ltr">While you walk home, to your home, think of others</p><p class="b">[ لا تنسَ شعبَ الخيامْ ]</p><p class="tr" lang="en" dir="ltr">don’t forget the people of the tents</p></article>
+  <article class="couplet"><p class="a">وأنتَ تنامُ وتُحصي الكواكبَ، فكِّرْ بغيرِكَ</p><p class="tr" lang="en" dir="ltr">While you sleep, counting the stars, think of others</p><p class="b">[ ثمّةَ مَنْ لم يجدْ حيّزاً للمنامْ ]</p><p class="tr" lang="en" dir="ltr">some have found no room to sleep</p></article>
+  <article class="couplet"><p class="a">وأنتَ تحرّرُ نفسَكَ بالاستعاراتِ، فكِّرْ بغيرِكَ</p><p class="tr" lang="en" dir="ltr">While you free yourself with metaphors, think of others</p><p class="b">[ مَنْ فقَدُوا حقَّهم في الكلامْ ]</p><p class="tr" lang="en" dir="ltr">those who lost their right to speak</p></article>
+  <article class="couplet"><p class="a">وأنتَ تفكّرُ بالآخرين البعيدين، فكِّرْ بنفسِكَ</p><p class="tr" lang="en" dir="ltr">While you think of distant others, think of yourself</p><p class="b">[ قُلْ: ليتني شمعةً في الظلامْ ]</p><p class="tr" lang="en" dir="ltr">say: if only I were a candle in the dark</p></article>
+</section>
+
+<div class="candle" id="candle" aria-hidden="true">
+  <div class="halo"></div>
+  <svg viewBox="0 0 120 150">
+    <path class="fl" d="M60 10C76 34 80 52 60 72C40 52 44 34 60 10Z"/>
+    <line class="wick" x1="60" y1="72" x2="60" y2="84"/>
+    <rect class="body" x="42" y="84" width="36" height="62" rx="4"/>
+  </svg>
+</div>
+
+<div class="contact" lang="en" dir="ltr">
+  <button type="button" class="dc" id="dcBtn" aria-label="Copy Discord username .c1r"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg><span>.c1r</span></button><span id="dcMsg" role="status"></span>
+</div>
+
+
+
+
+
+
+
+<footer>Words by Mahmoud Darwish (1941–2008). An excerpt is shown here for reading and sharing; all rights remain with the poet’s estate and publishers.</footer>
+</main>
+
+<script>
+(function(){
+  var c=document.getElementById('candle');
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(e,o){
+      e.forEach(function(x){ if(x.isIntersecting){ c.classList.add('lit'); o.disconnect(); } });
+    },{threshold:.6}).observe(c);
+  } else { c.classList.add('lit'); }
+
+  var btn=document.getElementById('shareBtn'), msg=document.getElementById('msg');
+  btn.addEventListener('click',function(){
+    var data={title:'Think of others',text:'A poem by Mahmoud Darwish, and ways to help.',url:location.href};
+    function done(t){ msg.textContent=t; setTimeout(function(){msg.textContent='';},3500); }
+    try{
+      if(navigator.share){ navigator.share(data).catch(function(){}); return; }
+      if(navigator.clipboard){ navigator.clipboard.writeText(location.href).then(function(){done('Link copied.');},function(){done('Copy the address from your browser bar.');}); return; }
+    }catch(e){}
+    done('Copy the address from your browser bar.');
+  });
+
+  var dc=document.getElementById('dcBtn'), dm=document.getElementById('dcMsg');
+  dc.addEventListener('click',function(){
+    function say(t){ dm.textContent=t; setTimeout(function(){dm.textContent='';},3000); }
+    try{
+      if(navigator.clipboard){ navigator.clipboard.writeText('.c1r').then(function(){say('Username copied.');},function(){say('Discord: .c1r');}); return; }
+    }catch(e){}
+    say('Discord: .c1r');
+  });
+})();
+</script>
+</body>
+</html>
